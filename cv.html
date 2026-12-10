@@ -1,1 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV · Rodrigo Stevenson Regla</title>
+  <meta name="description" content="Curriculum Vitae of Rodrigo Stevenson Regla, Ph.D. candidate in Computer Graphics.">
+  <link rel="preload" href="includes/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
 
+<body>
+  <header>
+    <a href="index.html" class="logo">Rodrigo Stevenson Regla</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html#about">About me</a>
+      <a href="index.html#topics">Topics</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="cv.html" aria-current="page">CV</a>
+    </nav>
+    <a href="gallery.html" class="gallery-btn">Gallery</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 class="card-header">Curriculum Vitae</h2>
+      <div class="card-body">
+
+        <div class="cv-toolbar">
+          <span class="cv-updated" id="cv-updated"></span>
+          <div class="cv-actions">
+            <!-- Same file in both buttons: change the path in ONE place, data-pdf below, and here. -->
+            <a class="btn" href="includes/docs/CV_STEVENSON_Rodrigo.pdf" download>Download PDF</a>
+            <a class="btn btn-outline" href="includes/docs/CV_STEVENSON_Rodrigo.pdf" target="_blank" rel="noopener">Open in new tab</a>
+          </div>
+        </div>
+
+        <!-- The PDF is drawn page by page with pdf.js (self-hosted in includes/vendor/pdfjs),
+             so it looks the same on phones, tablets and desktops, where the browsers'
+             own PDF viewers behave very differently (Android shows nothing in an iframe). -->
+        <div class="cv-viewer" id="cv-viewer" data-pdf="includes/docs/CV_STEVENSON_Rodrigo.pdf">
+          <p class="cv-status" id="cv-status">Loading CV…</p>
+          <noscript>
+            <p class="cv-status">JavaScript is off, so the CV cannot be shown here.
+              Use <a href="includes/docs/CV_STEVENSON_Rodrigo.pdf">this link to open the PDF</a>.</p>
+          </noscript>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Safety net (classic script, runs even when the module cannot load):
+       explains why the viewer is not showing instead of "Loading CV…" forever. -->
+  <script>
+    (function () {
+      var status = document.getElementById("cv-status");
+      var pdf = document.getElementById("cv-viewer").getAttribute("data-pdf");
+      function fail(msg) {
+        if (window.cvViewerDone) return;
+        window.cvViewerDone = true;
+        status.hidden = false;
+        status.innerHTML = msg + ' <a href="' + pdf + '">Open the PDF directly</a>.';
+      }
+      window.cvViewerFail = fail;
+      if (location.protocol === "file:") {
+        fail("This page was opened directly from disk (file://), where browsers block the PDF viewer. " +
+             "Preview it through a local server (e.g. VS Code Live Server); on GitHub Pages it works normally.");
+        return;
+      }
+      setTimeout(function () {
+        if (!document.querySelector(".cv-page")) fail("The CV viewer is taking too long to load.");
+      }, 15000);
+    })();
+  </script>
+  <script type="module" src="includes/js/cv-viewer.js"
+          onerror="window.cvViewerFail && window.cvViewerFail('The CV viewer script could not be loaded (includes/js/cv-viewer.js).')"></script>
+</body>
+</html>
